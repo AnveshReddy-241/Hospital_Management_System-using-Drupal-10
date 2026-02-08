@@ -1,0 +1,77 @@
+<?php
+
+namespace Drupal\hospital_manager\Form;
+
+use Drupal\Core\Form\FormBase;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Database\Database;
+
+class DoctorConfigForm extends FormBase {
+
+  public function getFormId() {
+    return 'doctor_config_form';
+  }
+
+  public function buildForm(array $form, FormStateInterface $form_state) {
+
+    $form['doctor_name'] = [
+      '#type' => 'textfield',
+      '#title' => 'Doctor Name',
+      '#required' => TRUE,
+    ];
+
+    $form['department'] = [
+      '#type' => 'select',
+      '#title' => 'Department',
+      '#options' => [
+        'Cardiology' => 'Cardiology',
+        'Neurology' => 'Neurology',
+        'Orthopedics' => 'Orthopedics',
+        'General Medicine' => 'General Medicine',
+      ],
+      '#required' => TRUE,
+    ];
+
+    $form['consult_date'] = [
+      '#type' => 'date',
+      '#title' => 'Consultation Date',
+      '#required' => TRUE,
+    ];
+
+    $form['booking_start'] = [
+      '#type' => 'date',
+      '#title' => 'Booking Start Date',
+      '#required' => TRUE,
+    ];
+
+    $form['booking_end'] = [
+      '#type' => 'date',
+      '#title' => 'Booking End Date',
+      '#required' => TRUE,
+    ];
+
+    $form['submit'] = [
+      '#type' => 'submit',
+      '#value' => 'Save',
+    ];
+
+    return $form;
+  }
+
+  public function submitForm(array &$form, FormStateInterface $form_state) {
+
+    $connection = Database::getConnection();
+
+    $connection->insert('doctor_schedule')
+      ->fields([
+        'doctor_name' => $form_state->getValue('doctor_name'),
+        'department' => $form_state->getValue('department'),
+        'consult_date' => $form_state->getValue('consult_date'),
+        'booking_start' => $form_state->getValue('booking_start'),
+        'booking_end' => $form_state->getValue('booking_end'),
+      ])
+      ->execute();
+
+    $this->messenger()->addMessage('Doctor schedule saved.');
+  }
+}

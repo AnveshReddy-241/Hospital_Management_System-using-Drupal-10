@@ -1,0 +1,65 @@
+<?php
+
+/**
+ * Implements hook_schema().
+ */
+function hospital_manager_schema() {
+
+  $schema['doctor_schedule'] = [
+    'description' => 'Stores doctor schedules',
+    'fields' => [
+      'id' => [
+        'type' => 'serial',
+        'not null' => TRUE,
+      ],
+      'doctor_name' => [
+        'type' => 'varchar',
+        'length' => 255,
+      ],
+      'department' => [
+        'type' => 'varchar',
+        'length' => 100,
+      ],
+      'consult_date' => [
+        'type' => 'date',
+      ],
+      'booking_start' => [
+        'type' => 'date',
+      ],
+      'booking_end' => [
+        'type' => 'date',
+      ],
+    ],
+    'primary key' => ['id'],
+  ];
+
+  $schema['patient_appointment'] = [
+    'description' => 'Stores patient appointments',
+    'fields' => [
+      'id' => [
+        'type' => 'serial',
+      ],
+      'doctor_id' => [
+        'type' => 'int',
+      ],
+      'patient_name' => [
+        'type' => 'varchar',
+        'length' => 255,
+      ],
+      'email' => [
+        'type' => 'varchar',
+        'length' => 255,
+      ],
+      'phone' => [
+        'type' => 'varchar',
+        'length' => 20,
+      ],
+      'created' => [
+        'type' => 'int',
+      ],
+    ],
+    'primary key' => ['id'],
+  ];
+
+  return $schema;
+}

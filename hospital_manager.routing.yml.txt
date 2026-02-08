@@ -1,0 +1,15 @@
+hospital_manager.doctor_config:
+  path: '/admin/config/hospital/doctor'
+  defaults:
+    _form: '\Drupal\hospital_manager\Form\DoctorConfigForm'
+    _title: 'Doctor Configuration'
+  requirements:
+    _permission: 'administer site configuration'
+
+hospital_manager.appointment:
+  path: '/hospital/book'
+  defaults:
+    _form: '\Drupal\hospital_manager\Form\AppointmentForm'
+    _title: 'Book Appointment'
+  requirements:
+    _access: 'TRUE'

@@ -1,0 +1,6 @@
+hospital_manager.doctor_config:
+  title: 'Doctor Configuration'
+  description: 'Add doctor schedules'
+  route_name: hospital_manager.doctor_config
+  parent: system.admin_config
+  weight: 10

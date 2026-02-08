@@ -1,0 +1,5 @@
+name: Hospital Manager
+type: module
+description: Doctor scheduling and patient appointment system
+core_version_requirement: ^10
+package: Custom
